@@ -186,8 +186,21 @@ def missingPicons():
 # start: edit 1
 	print("write missing")
 	log = ['Channel name,SRP name,utf8_name,SNP name,Ocram database,Orbital,DVB type,snp_symlink,utf8_symlink\n']
+	def q(s):
+		return '"%s"' % str(s if s is not None else "").replace('"', '""')
+
 	for message in messages:
-		log.append('"%s","%s",%s,"%s",%s,"%s",%i,%s,%s\n' % (message[0], message[2][:-4], message[7] and message[7][:-4], message[1][:-4], message[5], satname(message[3]), message[4], message[6], message[8]))
+		log.append(",".join([
+			q(message[0]),
+			q(message[2][:-4]),
+			q(message[7] and message[7][:-4]),
+			q(message[1][:-4]),
+			q(message[5]),
+			q(satname(message[3])),
+			str(message[4]),
+			q(message[6]),
+			q(message[8]),
+		]) + "\n")
 # end: edit 1
 	zf.writestr(outlog2 + '-all_services' + logExt, "".join(log).encode('utf-8-sig'))
 	
